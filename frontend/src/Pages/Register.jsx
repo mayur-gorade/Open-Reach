@@ -1,5 +1,7 @@
 import { useState } from "react";
 import api from "../api"
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 import {
   Box,
@@ -26,6 +28,7 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 export default function Register() {
+  const auth=useContext(AuthContext);
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -92,16 +95,22 @@ export default function Register() {
       );
 
       const userId = response.data.userId;
-      const role = response.data.role
+      const role = response.data.role;
+
+      const loginResponse = await api.post("/users/login",{
+               email,
+               password
+          });
+
+      const token=loginResponse.data.token;
+      const loginrole=loginResponse.data.role;
+
+      auth.login(token,loginrole);
 
       if (role === "STUDENT") {
-        navigate("/api/student-profiles", {
-          state: { userId },
-        });
+        navigate("/api/student-profiles");
       } else if (role === "CLIENT") {
-        navigate("/client-profiles", {
-          state: { userId },
-        });
+        navigate("/client-profiles");
       }
     } catch (error) {
       console.error("Registration error:", error);

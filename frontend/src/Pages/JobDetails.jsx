@@ -135,15 +135,6 @@ export default function JobDetails(){
                               Job Information
                         </Typography>
 
-
-                        <Box sx={{ marginTop: 1 }}>
-
-                           <Typography>
-                               <strong>Experience:</strong>{" "}
-                                    {job.experience}
-                          </Typography>
-                        </Box>
-
                        <Box sx={{ marginTop: 4 }}>
 
                         <Button

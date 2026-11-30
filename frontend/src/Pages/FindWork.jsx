@@ -1,6 +1,5 @@
 import { useParams ,useNavigate} from "react-router-dom";
 import {useEffect , useState } from "react";
-import axios from "axios";
 import api from "../api"
 import {
     Box,
@@ -14,7 +13,7 @@ export default function FindWork(){
     const navigate = useNavigate();
     const [jobs , setJobs]= useState([]);
     useEffect(() => {
-            axios.get("/jobs/findjob")
+            api.get("/jobs/findjob")
                 .then((response) => {
                     setJobs(response.data);
                 })

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import {useNavigate } from "react-router-dom";
 import api from "../api";
 
 import {
@@ -15,11 +15,7 @@ import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
 
 function StudentProfile() {
 
-    const location = useLocation();
     const navigate = useNavigate();
-
-    // Get the userId passed from Register/Login
-    const userId = location.state?.userId;
 
     // Store student profile details
     const [profile, setProfile] = useState({
@@ -49,15 +45,10 @@ function StudentProfile() {
         e.preventDefault();
         setMessage("");
 
-        if (!userId) {
-            setMessage("User ID is missing. Please register or log in again.");
-            return;
-        }
 
         setLoading(true);
 
         const profileData = {
-            userId: userId,
             college: profile.college,
             course: profile.course,
             skills: profile.skills,
@@ -73,8 +64,7 @@ function StudentProfile() {
             );
 
             console.log("Profile created:", response.data);
-
-            navigate("/find-work");
+            navigate("/student-dashboard");
 
         } catch (error) {
             console.error("Profile creation error:", error);

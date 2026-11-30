@@ -7,6 +7,8 @@ import Login from './Pages/Login'
 import FindWork from './Pages/FindWork'
 import JobDetails from './Pages/JobDetails'
 import StudentProfile from './Pages/StudentProfile'
+import ProtectedRoute from "./ProtectedRoute"
+import StudentDashBoard from './Pages/StudentDashBoard'
 
 
 function App() {
@@ -20,7 +22,18 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path ="/find-work" element={<FindWork/>}/>
             <Route path="/job/:id"  element={<JobDetails/>}/>
-            <Route path="/api/student-profiles" element={<StudentProfile/>}/>
+            <Route path="/api/student-profiles" element={
+                                      <ProtectedRoute allowedRoles={["STUDENT"]}>
+                                          <StudentProfile/>
+                                      </ProtectedRoute>}/>
+
+            <Route
+                path="/student-dashboard"
+                element={
+                        <StudentDashBoard />
+                }
+            />
+
         </Routes>
     </BrowserRouter>
   )

@@ -30,9 +30,12 @@ function App() {
             <Route
                 path="/student-dashboard"
                 element={
+                      <ProtectedRoute allowedRoles={["STUDENT"]}>
                         <StudentDashBoard />
-                }
-            />
+                       </ProtectedRoute>}/>
+
+
+
 
         </Routes>
     </BrowserRouter>

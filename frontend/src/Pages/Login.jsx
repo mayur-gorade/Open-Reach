@@ -59,7 +59,7 @@ export default function Login() {
           await api.get(`/api/student-profiles/me`);
 
           // Student profile already exists.
-          navigate("/");
+          navigate("/student-dashboard");
         } catch (error) {
           if (error.response?.status === 404) {
             // Student profile does not exist yet.

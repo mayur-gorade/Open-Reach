@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState ,useEffect} from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../api"
 
 import {
     Box,
@@ -14,10 +15,12 @@ import {
     CardContent,
     Chip,
     Divider,
-    LinearProgress
+    LinearProgress,
+    CircularProgress,
 } from "@mui/material";
 
 import MenuIcon from "@mui/icons-material/Menu";
+import HomeIcon from '@mui/icons-material/Home';
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import WorkOutlineIcon from "@mui/icons-material/WorkOutlineOutlined";
 import AssignmentIcon from "@mui/icons-material/Assignment";
@@ -33,26 +36,56 @@ function StudentDashBoard() {
 
     const navigate = useNavigate();
 
+    const [student, setStudent] = useState(null);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState("");
+
+       useEffect(()=>{
+            const fetchStudent= async () =>{
+              try {
+                  const response = await api.get("/api/student-profiles/me");
+                   setStudent(response.data);
+                  }catch(error){
+                      console.error(error);
+                       setError("Unable to load student profile");
+                  }finally{
+                    setLoading(false);
+                  }
+           };
+
+          fetchStudent();
+
+
+      } ,[])
+
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const sidebarWidth = 250;
 
 
-    // Temporary student data
-    const student = {
-        fullName: "Mayur Gorade",
-        course: "BE Information Technology",
-        college: "JSPM BSIOTR",
-        year: "Final Year",
-        skills: ["Java", "Spring Boot", "React", "JavaScript"],
-        bio: "I am an IT student interested in web development and building real-world applications.",
-        github: "https://github.com/",
-        portfolio: "https://example.com"
-    };
+
+//     // Temporary student data
+//     const student = {
+//            fullName: "Mayur Gorade",
+//         course: "BE Information Technology",
+//         college: "JSPM BSIOTR",
+//         year: "Final Year",
+//         skills: ["Java", "Spring Boot", "React", "JavaScript"],
+//         bio: "I am an IT student interested in web development and building real-world applications.",
+//         github: "https://github.com/",
+//         portfolio: "https://example.com"
+//     };
 
 
     // Sidebar navigation items
     const navigationItems = [
+        {
+            label:"Home",
+            icon:<HomeIcon/>,
+            path:"/"
+
+
+         },
         {
             label: "Dashboard",
             icon: <DashboardIcon />,
@@ -71,7 +104,7 @@ function StudentDashBoard() {
         {
             label: "My Profile",
             icon: <PersonIcon />,
-            path: "/student-profile"
+            path: "/api/student-profiles"
         }
     ];
 
@@ -101,16 +134,33 @@ function StudentDashBoard() {
 
             <Box sx={{ p: 3 }}>
 
-                <Typography
-                    variant="h5"
-                    sx={{
-                        color: "#087F8C",
-                        fontWeight: "bold",
-                        mb: 4
+              <Box
+                sx={{
+                    display:"flex",
+                    cursor: "pointer",
                     }}
-                >
-                    OpenReach
-                </Typography>
+
+              >
+                <img src="/log.PNG"
+                                  style={{
+                                       width: "50px",
+                                       height: "40px",
+                                       objectFit:"contain",
+                                      }}
+                                />
+
+                                <Typography
+                                    variant="h5"
+                                    sx={{
+                                        color: "#087F8C",
+                                        fontWeight: "bold",
+                                        mb: 4
+                                    }}
+                                >
+                                    OpenReach
+                                </Typography>
+
+                </Box>
 
 
                 {navigationItems.map((item) => (
@@ -175,6 +225,13 @@ function StudentDashBoard() {
         );
     };
 
+   if(loading){
+          <CircularProgress size={24} sx={{ color: "#FFFFFF" }} />
+       }
+
+   else if(error){
+        console.log(error)
+       }else{
 
     return (
 
@@ -551,7 +608,7 @@ function StudentDashBoard() {
                             }}
                         >
 
-                            {student.skills.map((skill) => (
+                            {student.skills.split(",").map((skill) => (
 
                                 <Chip
                                     key={skill}
@@ -696,6 +753,8 @@ function StudentDashBoard() {
         </Box>
 
     );
+  }
+
 }
 
 

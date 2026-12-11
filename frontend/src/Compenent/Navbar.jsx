@@ -152,6 +152,7 @@ export default function Navbar() {
 
           {/* Login */}
           {auth.token?(
+              <>
               <Button
                   variant="contained"
                   onClick={()=>{
@@ -170,9 +171,33 @@ export default function Navbar() {
                   Logout
               </Button>
 
+             <Button
+                variant="contained"
+                onClick={() => handleNavigation("/student-dashboard")}
+                sx={{
+                    backgroundColor: "#00AFC1",
+                    borderRadius: "15px",
+                    textTransform: "none",
+                    whiteSpace: "nowrap",
+                    px: { xs: 1.5, sm: 2.5 },
+                    ml:{xs:0.7,sm:0.5},
+
+                   "&:hover": {
+                       backgroundColor: "#087F8C",
+                      },
+                  }}
+               >
+                 Dashboard
+             </Button>
+             </>
+
              ):
 
-           (<Button
+
+           (
+
+            <>
+            <Button
             onClick={() => handleNavigation("/login")}
             sx={{
               color: "#0B1F2A",
@@ -183,10 +208,9 @@ export default function Navbar() {
           >
             Log In
           </Button>
-         )
-        }
 
-          {/* Signup */}
+
+
           <Button
             variant="contained"
             onClick={() => handleNavigation("/register")}
@@ -204,8 +228,10 @@ export default function Navbar() {
           >
             Sign Up
           </Button>
+           </>
+         )
 
-
+     }
           {/* Mobile Menu Button */}
           <Button
             onClick={() => setMenuOpen(!menuOpen)}

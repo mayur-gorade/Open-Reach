@@ -2,19 +2,18 @@ import { useState } from "react";
 import api from "../api"
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
-
-import {
-  Box,
-  Button,
-  TextField,
-  Typography,
-  Radio,
-  RadioGroup,
-  FormControlLabel,
-  InputAdornment,
-  IconButton,
-  CircularProgress,
-} from "@mui/material";
+ import {
+     Box,
+     Button,
+     TextField,
+     Typography,
+     Radio,
+     RadioGroup,
+     FormControlLabel,
+     InputAdornment,
+     IconButton,
+     CircularProgress,
+ } from "@mui/material";
 
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";

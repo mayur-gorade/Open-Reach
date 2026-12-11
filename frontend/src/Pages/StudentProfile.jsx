@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import {useNavigate } from "react-router-dom";
 import api from "../api";
 
@@ -16,6 +16,25 @@ import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
 function StudentProfile() {
 
     const navigate = useNavigate();
+    useEffect(()=>{
+         const  EditProfile= async ()=>{
+               try{
+                   const res = await api.get("/api/student-profiles/me");
+                   setProfile(res.data);
+                   setisEdit(true);
+
+
+                   }catch(error){
+                        if(error.res?.status===404){
+                              setisEdit(false);
+                            }
+                       }
+
+             }
+            EditProfile();
+
+        },[])
+
 
     // Store student profile details
     const [profile, setProfile] = useState({
@@ -29,6 +48,7 @@ function StudentProfile() {
 
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
+    const [isEdit,setisEdit]=useState(false);
 
     // Update form values when user types
     const handleChange = (e) => {
@@ -57,13 +77,31 @@ function StudentProfile() {
             portfolio: profile.portfolio,
         };
 
+        if(isEdit){
+            try{
+                 const res=await api.put(
+                     "/api/student-profiles/me",
+                     profileData
+                     )
+                 navigate("/student-dashboard")
+                }catch(error){
+
+                    setMessage(
+                        error.response?.data?.message ||
+                            "Unable to update profile. Please try again."
+                        );
+
+                }finally{
+                     setLoading(false);
+                    }
+           }else{
+
         try {
             const response = await api.post(
                 "/api/student-profiles",
                 profileData
             );
 
-            console.log("Profile created:", response.data);
             navigate("/student-dashboard");
 
         } catch (error) {
@@ -77,6 +115,7 @@ function StudentProfile() {
         } finally {
             setLoading(false);
         }
+      }
     };
 
     return (
@@ -218,8 +257,9 @@ function StudentProfile() {
                     </Typography>
                 )}
 
-                {/* Submit button */}
-                <Button
+                {/* Submit & Update button */}
+                {isEdit?
+               ( <Button
                     fullWidth
                     type="submit"
                     variant="contained"
@@ -241,9 +281,38 @@ function StudentProfile() {
                             sx={{ color: "#FFFFFF" }}
                         />
                     ) : (
-                        "CREATE PROFILE"
+                        "UPDATE PROFILE"
                     )}
                 </Button>
+                ):
+               (
+                <Button
+                 fullWidth
+                 type="submit"
+                 variant="contained"
+                 disabled={loading}
+                   sx={{
+                       mt: 2,
+                       py: 1.5,
+                       borderRadius: "12px",
+                       backgroundColor: "#00AFC1",
+                       fontWeight: 700,
+                       "&:hover": {
+                           backgroundColor: "#087F8C",
+                         },
+                     }}
+                >
+                   {loading?(
+                        <CircularProgress
+                           size={24}
+                           sx={{color:"#FFFFFF"}}/>
+                       ):(
+                        "CREATE PROFILE"
+                      )}
+
+                </Button>
+
+                   )}
             </Box>
         </Box>
     );

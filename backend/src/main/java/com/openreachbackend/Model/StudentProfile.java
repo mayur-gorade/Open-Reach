@@ -16,7 +16,6 @@ public class StudentProfile {
     private String college;
     private String course;
     private String skills;
-    private String experience;
     private String bio;
     private String github;
     private String portfolio;
@@ -59,14 +58,6 @@ public class StudentProfile {
 
     public void setSkills(String skills) {
         this.skills = skills;
-    }
-
-    public String getExperience() {
-        return experience;
-    }
-
-    public void setExperience(String experience) {
-        this.experience = experience;
     }
 
     public String getBio() {

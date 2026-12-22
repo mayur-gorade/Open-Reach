@@ -26,7 +26,7 @@ public class userController {
     }
 
     @PostMapping(value="/register",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE    )
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE  )
     public ResponseEntity<?> registerUser(
             @RequestParam String name,
             @RequestParam String email,

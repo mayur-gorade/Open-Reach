@@ -2,6 +2,7 @@ package com.openreachbackend.Security;
 import com.openreachbackend.Service.CustomUserDetailsSevice;
 import com.openreachbackend.Service.JwtService;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -54,8 +55,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter{
             SecurityContextHolder.getContext()
                     .setAuthentication(authentication);
 
-        }catch (JwtException e) {
-            response.sendError(401, "Invalid or expired token");
+        }catch (ExpiredJwtException e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("text/plain");
+            response.getWriter().write("Token expired");
+            return;
+        }
+        catch (JwtException e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("text/plain");
+            response.getWriter().write(" Invalid Token ");
             return;
         }
         catch (UsernameNotFoundException e){

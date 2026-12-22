@@ -6,14 +6,13 @@ import com.openreachbackend.Model.User;
 import com.openreachbackend.Repository.StudentProfileRepository;
 import com.openreachbackend.Repository.userRepository;
 import com.openreachbackend.Service.ApplicationService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -48,6 +47,12 @@ public class ApplicationController {
 
         Application savedApplication = Applicationservice.applyForJob(application);
 
-        return ResponseEntity.ok(savedApplication);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedApplication);
+    }
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<String> handleResponseStatusException(ResponseStatusException ex){
+         return  ResponseEntity
+                 .status(ex.getStatusCode())
+                 .body(ex.getReason());
     }
 }

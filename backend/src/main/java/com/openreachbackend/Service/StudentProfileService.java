@@ -41,7 +41,6 @@ public class StudentProfileService {
         existingProfile.setCollege(updatedProfile.getCollege());
         existingProfile.setCourse(updatedProfile.getCourse());
         existingProfile.setSkills(updatedProfile.getSkills());
-        existingProfile.setExperience(updatedProfile.getExperience());
         existingProfile.setBio(updatedProfile.getBio());
         existingProfile.setGithub(updatedProfile.getGithub());
         existingProfile.setPortfolio(updatedProfile.getPortfolio());

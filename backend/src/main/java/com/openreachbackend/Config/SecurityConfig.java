@@ -85,9 +85,16 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .anyRequest().authenticated()
                 ).exceptionHandling(exception ->
-                        exception.authenticationEntryPoint((request, response, authException) -> {
+                        exception
+                                .authenticationEntryPoint((request, response, authException) -> {
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED,"Invalid Token");
                         })
+                                .accessDeniedHandler(((request, response, accessDeniedException) -> {
+                                    response.sendError(
+                                            HttpServletResponse.SC_FORBIDDEN,"only student can apply for jobs"
+                                    );
+                                }))
+
                 )
                 .sessionManagement(session->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

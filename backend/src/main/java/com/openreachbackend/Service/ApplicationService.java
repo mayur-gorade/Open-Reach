@@ -6,7 +6,9 @@ import com.openreachbackend.Repository.ApplicationRepository;
 import com.openreachbackend.Repository.StudentProfileRepository;
 import com.openreachbackend.Repository.jobRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 
@@ -30,12 +32,12 @@ public class ApplicationService {
 
           //checking whether the Job Exists
         if(!jobRepo.existsById(application.getJobId())){
-            throw new  RuntimeException("Job not found");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"job not found");
         }
 
           //Check whether the student profile exists
         if(!studentRepo.existsById(application.getStudentId())){
-            throw new RuntimeException("Student not found");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Student not found");
         }
 
 
@@ -43,7 +45,7 @@ public class ApplicationService {
                 application.getJobId(),
                 application.getStudentId())) {
 
-            throw new RuntimeException("You have already applied for this job");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"You have already applied for this job");
         }
 
 

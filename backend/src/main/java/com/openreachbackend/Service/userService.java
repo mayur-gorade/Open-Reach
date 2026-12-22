@@ -30,7 +30,7 @@ public class userService {
    private final AuthenticationManager authenticationManager;
    private final JwtService jwtService;
 
-    public userService(PasswordEncoder passwordEncoder, userRepository userRepo, StudentVerificationRepository studentVerificationRepository, FileStorageService fileStorageService, AuthenticationManager authenticationManager, JwtService jwtService, JwtService jwtService1) {
+    public userService(PasswordEncoder passwordEncoder, userRepository userRepo, StudentVerificationRepository studentVerificationRepository, FileStorageService fileStorageService, AuthenticationManager authenticationManager, JwtService jwtService) {
         this.passwordEncoder = passwordEncoder;
         this.userRepo = userRepo;
         this.studentVerificationRepository = studentVerificationRepository;

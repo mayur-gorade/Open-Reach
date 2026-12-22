@@ -1,5 +1,6 @@
 package com.openreachbackend.Controller;
 
+import com.openreachbackend.DTO.StudentDashBoardDTO;
 import com.openreachbackend.Model.StudentProfile;
 import com.openreachbackend.Model.User;
 import com.openreachbackend.Repository.userRepository;
@@ -27,17 +28,30 @@ public class StudentProfileController {
     }
 
      @GetMapping("/me")
-     public ResponseEntity<StudentProfile> getProfile(){
+     public ResponseEntity<?> getProfile(){
          Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
          String email=authentication.getName();
 
          User logedInuser = useRepo.findByEmail(email).orElseThrow(()->new UsernameNotFoundException("User not found"));
+
          int userId = Math.toIntExact(logedInuser.getId());
 
          Optional<StudentProfile> profile =  studentProfileservice.getProfileByUserId(userId);
 
+
+
+
          if(profile.isPresent()){
-             return ResponseEntity.ok(profile.get());
+             StudentDashBoardDTO dto = new StudentDashBoardDTO();
+             dto.setFullName(logedInuser.getName());
+             dto.setCollege(profile.get().getCollege());
+             dto.setCourse(profile.get().getCourse());
+             dto.setBio(profile.get().getBio());
+             dto.setPortfolio(profile.get().getPortfolio());
+             dto.setGithub(profile.get().getGithub());
+             dto.setSkills(profile.get().getSkills());
+
+             return ResponseEntity.ok(dto);
          }
 
          return ResponseEntity.notFound().build();

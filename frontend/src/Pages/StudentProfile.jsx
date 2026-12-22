@@ -25,7 +25,7 @@ function StudentProfile() {
 
 
                    }catch(error){
-                        if(error.res?.status===404){
+                        if(error.response?.status===404){
                               setisEdit(false);
                             }
                        }

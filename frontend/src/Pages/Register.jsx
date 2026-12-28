@@ -39,6 +39,9 @@ export default function Register() {
   const [collegeName, setCollegeName] = useState("");
   const [collegeId, setCollegeId] = useState("");
   const [idCard, setIdCard] = useState(null);
+  const [preview , setPreview]=useState(null);
+  const [showPreview, setShowPreview] = useState(false);
+
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -441,7 +444,20 @@ export default function Register() {
               component="label"
               variant="outlined"
               fullWidth
-              sx={{ mt: 2, py: 1.5, borderRadius: "12px" }}
+              sx={{
+                  mt: 2,
+                  py: 1.5,
+                  borderRadius: "12px",
+                  border: "1px dashed #94A3B8",
+                  color: "text.primary",
+                  backgroundColor: "transparent",
+                  textTransform: "none",
+                    "&:hover": {
+                      border: "1px dashed #1976d2",
+                      backgroundColor: "action.hover",}
+
+                  }}
+
             >
               Upload College ID Card
 
@@ -450,16 +466,68 @@ export default function Register() {
                 hidden
                 accept="image/png,image/jpeg,application/pdf"
                 onChange={(e) => {
-                  setIdCard(e.target.files[0] || null);
+                  const file = e.target.files[0] || null;
+                  setIdCard(file);
+
+                  if(file){
+                        setPreview(URL.createObjectURL(file));
+                      }else{
+                            setPreview(null);
+                          }
                 }}
               />
             </Button>
+            {preview && (
+                <Box sx={{ mt: 1 }}>
 
-            { idCard && (
-              <Typography sx={{ mt: 1, fontSize: 13 }}>
-                Selected File: {idCard.name}
-              </Typography>
-            )}
+                    <Button
+                      size="small"
+                      onClick={() => setShowPreview(!showPreview)}
+                      sx={{
+                          maxWidth: "100%",
+                          textTransform: "none",
+                        }}
+                    >
+                      <Typography variant="body2" noWrap sx={{ maxWidth: 380 }}>
+                      {idCard.name}
+                       </Typography>
+                    </Button>
+
+
+                    {showPreview && (
+                      idCard.type.startsWith("image/") ? (
+                        <Box
+                          component="img"
+                          src={preview}
+                          alt="College ID"
+                          sx={{
+                            display: "block",
+                            width: "100%",
+                            maxWidth: 220,
+                            maxHeight: 150,
+                            objectFit: "contain",
+                            mt: 1,
+                          }}
+                        />
+                      ) : idCard.type === "application/pdf" ? (
+                        <Box
+                          component="iframe"
+                          src={preview}
+                          title="PDF Preview"
+                          sx={{
+                            width: "100%",
+                            height: 250,
+                            mt: 1,
+                            border: "1px solid #ccc",
+                          }}
+                        />
+                      ) : null
+                    )}
+
+                  </Box>
+                )}
+
+
 
           </Box>
         )}
